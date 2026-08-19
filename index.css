@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body bg-cream-50 text-grape-700 antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+  /* Alvo clicável confortável no telemóvel */
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-pink-200;
+  }
+  .btn-primary {
+    @apply btn bg-pink-500 text-white shadow-soft hover:bg-pink-600 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply btn bg-white/80 text-grape-700 ring-1 ring-grape-200 hover:bg-white hover:-translate-y-0.5;
+  }
+  .btn-lemon {
+    @apply btn bg-lemon-400 text-grape-700 shadow-soft hover:bg-lemon-500 hover:-translate-y-0.5;
+  }
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl font-extrabold text-grape-700;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-grape-200 bg-white px-4 py-2.5 font-body text-grape-700 placeholder:text-grape-700/40 focus:border-pink-400 focus:outline-none focus:ring-4 focus:ring-pink-200;
+  }
+}
+
+/* Revela elementos ao rolar a página */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respeita utilizadores que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Esconde a barra de scroll do painel do carrinho */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
